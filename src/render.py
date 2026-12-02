@@ -10,6 +10,7 @@ from src.models import I18nStr, Resume
 THEMES_DIR = Path("src/themes")
 PARTIALS_DIR = Path("src/templates/partials")
 SHARED_IMG_DIR = Path("src/static/img")
+SHARED_FONTS_DIR = Path("src/static/fonts")
 DEFAULT_THEME = "classic"
 
 
@@ -96,12 +97,13 @@ def render_resume(
 
 
 def copy_static_assets(theme: str = DEFAULT_THEME, output_dir: str | Path = "docs") -> None:
-    """Copia el CSS del tema activo y las imágenes compartidas a la salida."""
+    """Copia el CSS del tema activo y las imágenes y fuentes compartidas a la salida."""
     output_dir = Path(output_dir)
 
     css_dst = output_dir / "static" / "css" / "styles.css"
     css_dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(THEMES_DIR / theme / "static" / "css" / "styles.css", css_dst)
 
-    if SHARED_IMG_DIR.exists():
-        shutil.copytree(SHARED_IMG_DIR, output_dir / "static" / "img", dirs_exist_ok=True)
+    for shared in (SHARED_IMG_DIR, SHARED_FONTS_DIR):
+        if shared.exists():
+            shutil.copytree(shared, output_dir / "static" / shared.name, dirs_exist_ok=True)

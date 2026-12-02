@@ -75,6 +75,7 @@ El push dispara el workflow y redespliega el sitio.
 | `src/themes/<id>/` | Un tema: `theme.json`, `templates/`, `static/css/styles.css`. |
 | `src/templates/partials/` | Macros compartidos entre temas. |
 | `src/static/img/` | Imágenes, compartidas por todos los temas. |
+| `src/static/fonts/` | Fuentes autohospedadas (JetBrains Mono, licencia OFL), para que web y PDF se vean iguales. |
 | `src/editor/` | El editor local (FastAPI + JS sin build step). |
 | `scripts/reset.py` | Deja el repo listo para un CV nuevo. |
 | `scripts/build_pdf.py` | Genera los PDFs del CV a partir de `docs/`. |
@@ -95,7 +96,12 @@ y uvicorn viven en `requirements-dev.txt` porque solo los necesita el editor.
 Cada idioma tiene su PDF junto a su página (`docs/resume-en.pdf`,
 `docs/es/resume-es.pdf`), enlazado desde el botón **Download PDF / Descargar PDF**.
 El workflow los genera en cada deploy con Chromium headless (Playwright), usando
-el CSS de impresión del tema, así el PDF queda igual que la web. En local:
+el CSS de impresión del tema, así el PDF queda igual que la web.
+
+Para que quepa en **una sola hoja A4**, `scripts/build_pdf.py` maqueta el CV
+sobre una página más ancha y la reduce a A4, eligiendo la mayor escala que lo
+logra (mínimo `MIN_SCALE = 0.8`, para que el texto siga siendo legible). Si ni
+así cabe, lo imprime a tamaño normal en varias páginas. En local:
 
 ```bash
 pip install -r requirements-pdf.txt

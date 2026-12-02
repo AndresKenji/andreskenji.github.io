@@ -138,7 +138,7 @@
             <h3>{{ t.languages }}</h3>
             <ul class="plain">
             {% for lang in resume.languages %}
-                <li><strong>{{ lang.language | loc }}</strong> <span class="meta">{{ lang.fluency.value }}</span></li>
+                <li><strong>{{ lang.language | loc }}</strong> <span class="meta">{{ t.fluency_levels.get(lang.fluency.value, lang.fluency.value) }}</span></li>
             {% endfor %}
             </ul>
         </section>

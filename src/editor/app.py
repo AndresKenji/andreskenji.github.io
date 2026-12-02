@@ -27,10 +27,12 @@ from src.storage import (
 
 EDITOR_DIR = Path(__file__).parent
 SHARED_IMG_DIR = Path("src/static/img")
+SHARED_FONTS_DIR = Path("src/static/fonts")
 
 app = FastAPI(title="Resume Editor", docs_url=None, redoc_url=None)
 app.mount("/assets", StaticFiles(directory=EDITOR_DIR / "static"), name="assets")
 app.mount("/preview/static/img", StaticFiles(directory=SHARED_IMG_DIR), name="preview-img")
+app.mount("/preview/static/fonts", StaticFiles(directory=SHARED_FONTS_DIR, check_dir=False), name="preview-fonts")
 
 
 class Draft:
