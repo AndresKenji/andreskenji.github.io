@@ -13,6 +13,18 @@ SHARED_IMG_DIR = Path("src/static/img")
 DEFAULT_THEME = "classic"
 
 
+def page_path(lang: str, output_dir: str | Path = "docs") -> Path:
+    """Ruta del index.html de un idioma: el inglés en la raíz, el resto en <lang>/."""
+    output_dir = Path(output_dir)
+    return output_dir / "index.html" if lang == "en" else output_dir / lang / "index.html"
+
+
+def pdf_filename(lang: str) -> str:
+    """Nombre del PDF de un idioma. Se genera junto a su index.html, así que el
+    enlace en la página es relativo y basta con el nombre."""
+    return f"resume-{lang}.pdf"
+
+
 def list_themes() -> list[dict]:
     """Descubre los temas disponibles leyendo src/themes/*/theme.json."""
     themes = []
@@ -62,6 +74,7 @@ def render_html(
         lang=lang,
         theme=theme,
         static_prefix=static_prefix,
+        pdf_url=pdf_filename(lang),
     )
 
 
@@ -73,9 +86,8 @@ def render_resume(
     output_path: str | Path | None = None,
 ) -> Path:
     """Renderiza el CV en el idioma indicado y lo escribe en disco."""
-    output_dir = Path(output_dir)
     if output_path is None:
-        output_path = output_dir / "index.html" if lang == "en" else output_dir / lang / "index.html"
+        output_path = page_path(lang, output_dir)
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)

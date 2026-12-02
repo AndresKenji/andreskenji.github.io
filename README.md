@@ -77,6 +77,7 @@ El push dispara el workflow y redespliega el sitio.
 | `src/static/img/` | Imágenes, compartidas por todos los temas. |
 | `src/editor/` | El editor local (FastAPI + JS sin build step). |
 | `scripts/reset.py` | Deja el repo listo para un CV nuevo. |
+| `scripts/build_pdf.py` | Genera los PDFs del CV a partir de `docs/`. |
 | `docs/` | Salida generada. **No se versiona.** |
 
 ## Construir sin el editor
@@ -88,6 +89,22 @@ python main.py     # genera docs/
 
 `requirements.txt` son solo Jinja2 y Pydantic — es lo que instala el CI. FastAPI
 y uvicorn viven en `requirements-dev.txt` porque solo los necesita el editor.
+
+## PDF descargable
+
+Cada idioma tiene su PDF junto a su página (`docs/resume-en.pdf`,
+`docs/es/resume-es.pdf`), enlazado desde el botón **Download PDF / Descargar PDF**.
+El workflow los genera en cada deploy con Chromium headless (Playwright), usando
+el CSS de impresión del tema, así el PDF queda igual que la web. En local:
+
+```bash
+pip install -r requirements-pdf.txt
+python -m playwright install chromium
+python main.py && python -m scripts.build_pdf
+```
+
+En la vista previa del editor el botón no descarga nada: el PDF solo existe tras
+correr el script (o en el sitio publicado).
 
 ## Agregar un tema
 
