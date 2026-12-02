@@ -25,6 +25,7 @@ TRANSLATIONS = {
         "present": "Present",
         "switch_lang_url": "es/index.html",
         "switch_lang_label": "ES",
+        "download_pdf": "Download PDF",
     },
     "es": {
         "lang_code": "es",
@@ -52,5 +53,6 @@ TRANSLATIONS = {
         "present": "Actualidad",
         "switch_lang_url": "../index.html",
         "switch_lang_label": "EN",
+        "download_pdf": "Descargar PDF",
     },
 }

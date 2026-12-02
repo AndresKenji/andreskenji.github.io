@@ -105,7 +105,14 @@
     }
   ],
   "awards": [],
-  "certificates": [],
+  "certificates": [
+    {
+      "name": "AWS Certified Developer – Associate (DVA-C02)",
+      "date": "2026-11-28",
+      "issuer": "Amazon Web Services",
+      "url": "https://www.credly.com/badges/47fa4bd2-e7b1-4687-9627-8de124e1a139/linked_in_profile"
+    }
+  ],
   "publications": [],
   "skills": [
     {
