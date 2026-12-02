@@ -26,6 +26,7 @@ TRANSLATIONS = {
         "switch_lang_url": "es/index.html",
         "switch_lang_label": "ES",
         "download_pdf": "Download PDF",
+        "fluency_levels": {},
     },
     "es": {
         "lang_code": "es",
@@ -54,5 +55,18 @@ TRANSLATIONS = {
         "switch_lang_url": "../index.html",
         "switch_lang_label": "EN",
         "download_pdf": "Descargar PDF",
+        # Valores del enum Fluency (src/models.py) traducidos para mostrar.
+        "fluency_levels": {
+            "Novice": "Principiante",
+            "Intermediate": "Intermedio",
+            "Advanced": "Avanzado",
+            "Superior": "Superior",
+            "Distinguished": "Distinguido",
+            "Native": "Nativo",
+            "Beginner": "Principiante",
+            "Elementary": "Básico",
+            "Upper Intermediate": "Intermedio alto",
+            "Proficient": "Experto",
+        },
     },
 }

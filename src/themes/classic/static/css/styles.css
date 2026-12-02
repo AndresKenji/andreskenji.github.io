@@ -2,6 +2,22 @@
   1. Configuración global y de impresión
 —————————————————————————*/
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @page {
   size: A4;
   margin: 0;
@@ -24,7 +40,9 @@ body {
   display: flex;
   justify-content: center;   /* Centra la página en pantallas anchas */
   background: #f4f4f4;
-  font-family: monospace;
+  font-family: "JetBrains Mono", monospace;
+  /* Chrome muestra `monospace` a secas a 13px; con una fuente con nombre usaría 16px. */
+  font-size: 13px;
   box-sizing: border-box;
 }
 
@@ -47,13 +65,12 @@ body {
   Language Switcher
 —————————————————————————*/
 
+/* Fuera de la hoja, alineados a la derecha: así no tapan el encabezado. */
 .lang-switcher {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 10;
   display: flex;
+  justify-content: flex-end;
   gap: 6px;
+  margin-bottom: 6px;
 }
 
 .lang-switcher a {
@@ -381,17 +398,17 @@ p {
 }
 
 .sidebar .skill-keywords {
-  margin-top: 3px;
+  margin: 3px 0 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
 }
 
-/* El sidebar es angosto: los tags deben poder partirse en varias líneas en vez
-   de desbordarse (`.skill-tag` usa nowrap, que ahí no cabe). */
+/* El sidebar es angosto: un tag puede pasar a varias líneas, pero cortando
+   entre palabras; solo parte una palabra si ella sola no cabe. */
 .sidebar .skill-tag {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Los summary del JSON traen saltos de línea (una frase por línea); sin esto
@@ -404,14 +421,6 @@ p {
 
 /* Impresión / PDF: fondo blanco, sin márgenes de pantalla y sin cortar
    entradas ni dejar títulos huérfanos al final de una página. */
-@page :first {
-  margin: 0;
-}
-
-@page {
-  margin: 1cm 0 0 0;
-}
-
 @media print {
   body {
     background: #fff;
@@ -435,5 +444,52 @@ p {
   h3,
   .skill-row {
     break-after: avoid;
+  }
+}
+
+/* Impresión / PDF: espaciado más compacto que en pantalla. Una hoja impresa
+   no necesita el aire de la web, y así el CV entra en menos páginas. */
+@media print {
+  body {
+    line-height: 1.25;
+  }
+  .sidebar {
+    padding: 16px;
+  }
+  .sidebar img {
+    width: 120px;
+    height: 120px;
+  }
+  .sidebar h3 {
+    margin-top: 12px;
+  }
+  h1 {
+    margin-top: 10px;
+  }
+  h2 {
+    margin-bottom: 8px;
+  }
+  h3 {
+    margin: 14px 0 6px 0;
+    padding-bottom: 3px;
+  }
+  .section {
+    margin-bottom: 8px;
+  }
+  .section > br {
+    display: none;
+  }
+  .experience p {
+    margin: 2px 0 6px 0;
+  }
+  .experience,
+  .entry {
+    margin-bottom: 6px;
+  }
+  .skill-row {
+    margin-bottom: 4px;
+  }
+  .skill-keywords {
+    margin-bottom: 6px;
   }
 }

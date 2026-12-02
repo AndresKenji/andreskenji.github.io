@@ -71,7 +71,7 @@
             {% for lang in resume.languages %}
                 <tr>
                     <td>{{ lang.language | loc }}</td>
-                    <td>{{lang.fluency.value}}</td>
+                    <td>{{ t.fluency_levels.get(lang.fluency.value, lang.fluency.value) }}</td>
                 </tr>
             {% endfor %}
             </tbody>
